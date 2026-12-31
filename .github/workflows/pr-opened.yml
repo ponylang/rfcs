@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Add "status - new" label
-        uses: ponylang/github-labeler@0.1.0
-        with:
-          repo-token: ${{ secrets.PONYLANG_MAIN_API_TOKEN }}
-          add-labels: "status - new"
+        uses: docker://ghcr.io/ponylang/github-labeler:0.1.0
+        env:
+          LABELER_TOKEN: ${{ secrets.PONYLANG_MAIN_API_TOKEN }}
+          LABELER_ADD: "status - new"
